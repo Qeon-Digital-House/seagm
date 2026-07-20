@@ -4,11 +4,11 @@ namespace Rrq\Seagm\Enums;
 
 enum OrderStatus: int
 {
+    case UNPAID    = 10000;
     case WAIT_SEND = 10001;
     case SENDING   = 10002;
     case DONE      = 10003;
-    case FAILED    = 10004;
-    case REFUNDED  = 10005;
+    case REFUNDED  = 10004;
 
     public function label(): string
     {
@@ -16,7 +16,7 @@ enum OrderStatus: int
             self::WAIT_SEND => 'Wait Send',
             self::SENDING   => 'Sending',
             self::DONE      => 'Done',
-            self::FAILED    => 'Failed',
+            self::UNPAID    => 'Unpaid',
             self::REFUNDED  => 'Refunded',
         };
     }
@@ -28,6 +28,6 @@ enum OrderStatus: int
 
     public function isTerminal(): bool
     {
-        return in_array($this, [self::DONE, self::FAILED, self::REFUNDED]);
+        return in_array($this, [self::DONE, self::UNPAID, self::REFUNDED]);
     }
 }
